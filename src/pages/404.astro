@@ -1,0 +1,15 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base isHidden title="Page not found" description="This page doesn't exist.">
+  <PageIntro title="Wrong platform" text="This page doesn't exist. It may have moved." />
+  <p class="wrap back"><a class="button" href="/">See all travel apps</a></p>
+</Base>
+
+<style>
+  .back {
+    padding-bottom: 5rem;
+  }
+</style>

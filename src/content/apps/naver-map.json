@@ -1,0 +1,21 @@
+{
+  "name": "NAVER Map",
+  "url": "https://map.naver.com/",
+  "stores": {
+    "ios": 311867728,
+    "android": "com.nhn.android.nmap"
+  },
+  "web": true,
+  "summary": "Detailed walking, driving and transit directions for South Korea.",
+  "bestFor": "Finding your way around South Korea",
+  "categories": [
+    "maps",
+    "transit"
+  ],
+  "countries": [
+    "KR"
+  ],
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

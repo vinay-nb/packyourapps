@@ -1,0 +1,93 @@
+---
+import { siteName } from '../data/site';
+import KitBar from './KitBar';
+import KitLink from './KitLink';
+import { LogoMark } from './Icons';
+
+const isKitPage = Astro.url.pathname.startsWith('/kit');
+---
+
+<header class="site-header wrap">
+  <a class="logo" href="/" aria-label={`${siteName} home`}>
+    <LogoMark className="logo-mark" />
+    <span>PackYour<wbr />Apps</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/#countries">Countries</a>
+    <a href="/offline/">Offline apps</a>
+    <KitLink client:load />
+  </nav>
+</header>
+{!isKitPage && <KitBar client:load />}
+
+<style is:global>
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.75rem;
+    padding-block: 1.1rem;
+  }
+  .site-header a {
+    text-decoration: none;
+  }
+  .site-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 1.35rem/1 var(--font-display);
+    letter-spacing: -0.05em;
+  }
+  .logo-mark {
+    --mark: var(--cream);
+    --cutout: var(--orange);
+    width: 3rem;
+    transition: rotate 0.5s var(--spring);
+  }
+  .logo:hover .logo-mark {
+    rotate: -18deg;
+  }
+  .site-header nav {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem 1.5rem;
+    font-weight: 600;
+  }
+  .site-header nav a {
+    padding-block: 0.65rem;
+  }
+  .site-header nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  .site-header .kit-link {
+    padding-inline: 1.1rem;
+    background: var(--cream);
+    border-radius: 99px;
+    white-space: nowrap;
+    animation: bounce 0.35s ease-out;
+  }
+  @keyframes bounce {
+    40% { scale: 1.14; }
+  }
+  @media (max-width: 30rem) {
+    .site-header {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+    }
+    /* The name takes two lines here, so it fits beside the kit link. */
+    .site-header .logo span {
+      width: min-content;
+      font-size: 1.15rem;
+    }
+    /* The footer has these links too. */
+    .site-header nav a:not(.kit-link) {
+      display: none;
+    }
+  }
+</style>

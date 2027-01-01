@@ -1,0 +1,58 @@
+---
+import CountryPicks from '../../components/CountryPicks.astro';
+import Directory from '../../components/Directory';
+import PageIntro from '../../components/PageIntro.astro';
+import Suitcase from '../../components/Suitcase';
+import { countries, nameInSentence } from '../../data/countries';
+import Base from '../../layouts/Base.astro';
+import { getAppsByCountry } from '../../lib/apps';
+import { packSuitcase } from '../../lib/packing';
+import { rankApps } from '../../lib/rank';
+import { appListSchema, breadcrumbSchema } from '../../lib/schema';
+import { emptyFilters } from '../../lib/types';
+
+export function getStaticPaths() {
+  return countries.map((country) => ({ params: { slug: country.slug }, props: { country } }));
+}
+
+const { country } = Astro.props;
+const place = nameInSentence(country);
+const apps = await getAppsByCountry(country.code);
+const packed = packSuitcase(apps, country.code);
+const ranked = rankApps(apps, { ...emptyFilters, country: country.code });
+const heading = `Travel apps for ${place}`;
+const localNames = apps
+  .filter((app) => app.countries !== 'worldwide' && app.countries.length <= 2)
+  .map((app) => app.name);
+const examples = localNames.length > 0 ? `, including ${localNames.slice(0, 3).join(', ')}` : '';
+---
+
+<Base
+  title={`Best travel apps for ${place}`}
+  description={`Apps to install before you visit ${place}${examples}. Cabs, trains, maps, translation, money and more.`}
+  schema={[
+    breadcrumbSchema(Astro.site, heading, `/country/${country.slug}/`),
+    appListSchema(heading, ranked),
+  ]}
+>
+  <PageIntro
+    title={heading}
+    text="Local apps and worldwide ones that work there. Install them before you fly."
+  >
+    <Suitcase
+      destination={country.name}
+      appCount={apps.length}
+      packed={packed}
+      client:load
+    />
+  </PageIntro>
+  <div class="wrap">
+    <Directory
+      apps={apps}
+      heading="What to install"
+      locked={{ country: country.code }}
+      client:load
+    />
+    <CountryPicks place={place} packed={packed} />
+  </div>
+</Base>

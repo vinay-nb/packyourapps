@@ -1,0 +1,13 @@
+# Security headers for every page and file. The contact form's replies set their own.
+/*
+  # Always use HTTPS.
+  Strict-Transport-Security: max-age=31536000
+  # Other sites can't put ours in a frame and trick people into clicking it.
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  # Files are only ever treated as the type we say they are.
+  X-Content-Type-Options: nosniff
+  # Apps we link to see our address, but not the page or a shared kit.
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin

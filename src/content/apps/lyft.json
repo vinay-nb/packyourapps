@@ -1,0 +1,20 @@
+{
+  "name": "Lyft",
+  "url": "https://www.lyft.com/",
+  "stores": {
+    "ios": 529379082,
+    "android": "me.lyft.android"
+  },
+  "web": true,
+  "summary": "A major alternative to Uber in US cities.",
+  "bestFor": "Comparing prices with Uber in the US",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "US"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

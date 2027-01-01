@@ -1,0 +1,58 @@
+---
+import { BadgeCheck, MapPin, WifiOff } from 'lucide-react';
+import { contactUrl } from '../data/contact';
+
+const promises = [
+  {
+    Icon: MapPin,
+    title: 'Local apps come first',
+    text: "In Japan you'll see GO Taxi before Uber, because it's made for the place you're going.",
+  },
+  {
+    Icon: WifiOff,
+    title: 'Ready for no signal',
+    text: 'See which apps work offline, so you can download them before you leave home.',
+  },
+  {
+    Icon: BadgeCheck,
+    title: 'Ads are always labelled',
+    text: "If an app pays to be featured, it's marked Sponsored.",
+    link: { label: 'Contact us to feature your app', href: contactUrl('feature') },
+  },
+];
+---
+
+<section class="wrap">
+  {promises.map(({ Icon, title, text, link }) => (
+    <div>
+      <Icon size={52} strokeWidth={2.2} color="var(--orange)" aria-hidden="true" />
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {link && <a href={link.href}>{link.label}</a>}
+    </div>
+  ))}
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2.75rem 3.5rem;
+    padding-block: 5rem;
+  }
+  h3 {
+    margin-block: 1rem 0.5rem;
+    font-size: 1.5rem;
+  }
+  p {
+    color: var(--muted);
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    font-weight: 700;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "name": "Rome2Rio",
+  "url": "https://www.rome2rio.com/",
+  "stores": {
+    "ios": 569793256,
+    "android": "com.rome2rio.www.rome2rio"
+  },
+  "web": true,
+  "summary": "Enter any two places and see how to get between them by plane, train, bus, ferry or car.",
+  "bestFor": "Working out how to get somewhere before you book",
+  "categories": [
+    "trains",
+    "transit",
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Transit",
+  "url": "https://transitapp.com/",
+  "stores": {
+    "ios": 498151501,
+    "android": "com.thetransitapp.droid"
+  },
+  "web": false,
+  "summary": "Shows the next departures near you as soon as you open it.",
+  "bestFor": "Seeing the next bus or train near you right away",
+  "categories": [
+    "transit"
+  ],
+  "countries": [
+    "US",
+    "GB",
+    "FR",
+    "AU"
+  ],
+  "cost": "extra",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

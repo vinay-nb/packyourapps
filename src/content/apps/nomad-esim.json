@@ -1,0 +1,18 @@
+{
+  "name": "Nomad eSIM",
+  "url": "https://www.nomadesim.com/",
+  "stores": {
+    "ios": 1521602300,
+    "android": "com.lotusflare.nomad.mobile.android"
+  },
+  "web": true,
+  "summary": "Data eSIMs for single countries and whole regions.",
+  "bestFor": "Comparing prices with Airalo before you buy",
+  "categories": [
+    "esim"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

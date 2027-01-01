@@ -1,0 +1,18 @@
+{
+  "name": "PackPoint",
+  "url": "https://www.packpnt.com/",
+  "stores": {
+    "ios": 896337401,
+    "android": "com.YRH.PackPoint"
+  },
+  "web": false,
+  "summary": "Makes a packing list from your destination, dates and activities.",
+  "bestFor": "People who always forget something",
+  "categories": [
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

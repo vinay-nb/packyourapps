@@ -1,0 +1,19 @@
+{
+  "name": "Flush",
+  "url": "https://apps.apple.com/app/id955254528",
+  "stores": {
+    "ios": 955254528,
+    "android": "toilet.samruston.com.toilet"
+  },
+  "web": false,
+  "summary": "Shows the nearest public toilets on a map.",
+  "bestFor": "Long days of walking around a city",
+  "categories": [
+    "maps"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "keywords": "toilet restroom bathroom wc",
+  "checked": "2027-01-01"
+}

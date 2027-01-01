@@ -1,0 +1,18 @@
+{
+  "name": "Xe Currency",
+  "url": "https://www.xe.com/",
+  "stores": {
+    "ios": 315241195,
+    "android": "com.xe.currency"
+  },
+  "web": true,
+  "summary": "Currency converter with live exchange rates for over 130 currencies.",
+  "bestFor": "Checking what a price means in your own money",
+  "categories": [
+    "money"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

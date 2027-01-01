@@ -1,0 +1,26 @@
+{
+  "name": "Bolt",
+  "url": "https://bolt.eu/",
+  "stores": {
+    "ios": 675033630,
+    "android": "ee.mtakso.client"
+  },
+  "web": false,
+  "summary": "Ride-hailing that is worth comparing with Uber on price, especially in Europe.",
+  "bestFor": "Checking a second price before you book a ride",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "GB",
+    "FR",
+    "DE",
+    "ES",
+    "TH",
+    "MY",
+    "AE"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

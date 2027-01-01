@@ -1,0 +1,238 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) 2.9rem;
+  /* The heading row stretches, so links line up across a row of cards. */
+  grid-template-rows: 1fr;
+  gap: 0.8rem 1rem;
+  padding: 1.25rem;
+  background: var(--glass-8);
+  border-radius: 1.5rem;
+  transition: translate 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  translate: 0 -5px;
+  box-shadow: 0 18px 34px rgb(43 18 6 / 0.12);
+}
+
+.card:has(h3 a:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  background: var(--orange);
+  border-radius: 1.1rem;
+  color: var(--cream);
+  transition: transform 0.35s var(--spring);
+}
+
+.card-icon img {
+  display: block;
+  border-radius: inherit;
+}
+
+.card:hover .card-icon {
+  transform: rotate(-9deg) scale(1.08);
+}
+
+.card h3 {
+  font-size: 1.25rem;
+}
+
+.card h3 a {
+  outline: none;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable, except the save button above it. */
+.card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-heading p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.card-best,
+.card-facts,
+.card-links,
+.card-checked {
+  grid-column: 1 / -1;
+}
+
+.card-best {
+  padding: 0.6rem 0.85rem;
+  background: var(--glass-cream);
+  border-radius: 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Above the link that covers the card. */
+.card-links a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, scale 0.2s;
+}
+
+.card-links a:active {
+  scale: 0.96;
+}
+
+.card-links a[data-kind='web'] {
+  flex: 1;
+  padding-inline: 0.25rem;
+  background: var(--orange-15);
+  border-radius: 0.6rem;
+}
+
+.card-links a[data-kind='web']:only-child {
+  background: var(--orange);
+}
+
+.card-links a[data-kind='web']:hover {
+  background: var(--orange-40);
+}
+
+/* Google's file has empty space around the badge. This trims it to match Apple's size. */
+.card-links a[data-kind='android'] img {
+  margin: -10px;
+}
+
+.card-checked {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.card-facts mark {
+  padding: 0.05rem 0.5rem;
+  background: var(--orange-40);
+  border-radius: 99px;
+  color: inherit;
+}
+
+.card-save {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, scale 0.2s;
+}
+
+.card-save:hover {
+  background: var(--orange-40);
+}
+
+.card-save:active {
+  scale: 0.9;
+}
+
+.card-save[aria-pressed='true'] {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.card-save svg {
+  animation: stamp 0.35s var(--spring);
+}
+
+@keyframes stamp {
+  from { transform: rotate(-60deg) scale(0.4); }
+}
+
+/* Phones: shorter cards, so a page of apps is quick to skim. */
+@media (max-width: 40rem) {
+  .cards {
+    gap: 0.75rem;
+  }
+
+  .card {
+    grid-template-columns: 3rem minmax(0, 1fr) 2.75rem;
+    gap: 0.6rem 0.8rem;
+    padding: 0.9rem;
+    border-radius: 1.25rem;
+  }
+
+  .card-icon,
+  .card-icon img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .card-icon {
+    border-radius: 0.85rem;
+  }
+
+  .card-save {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .card h3 {
+    font-size: 1.125rem;
+  }
+
+  .card-heading p {
+    margin-top: 0.1rem;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+
+  .card-best {
+    padding: 0;
+    background: none;
+    font-size: 0.92rem;
+  }
+
+  .card-checked {
+    display: none;
+  }
+
+  /* With both store badges there's no room left. The website is the same app. */
+  .card-links:has([data-kind='ios']):has([data-kind='android']) [data-kind='web'] {
+    display: none;
+  }
+}

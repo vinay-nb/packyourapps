@@ -1,0 +1,198 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  background: var(--orange);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  align-items: center;
+  gap: 3rem 4rem;
+  padding-block: 7.5rem 8rem;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.3vw, 3.6rem);
+}
+
+.hero-copy > p {
+  max-width: 40ch;
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.hero-copy > .pass {
+  margin-top: 1.75rem;
+}
+
+.hero-art {
+  position: relative;
+}
+
+/* Pages without a suitcase: a shorter sky with no peaks, and the plane on the right. */
+.hero-short .scene-peaks {
+  display: none;
+}
+
+.hero-short .hero-grid {
+  padding-bottom: 9rem;
+}
+
+.hero-short .hero-art {
+  min-height: 6rem;
+}
+
+.hero .flight {
+  top: -2.6rem;
+  left: -10.6rem;
+}
+
+.hero-short .flight {
+  top: 0.5rem;
+  left: auto;
+  right: 6rem;
+}
+
+/* Scenery */
+.scene,
+.scene-land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* One extra pixel hides the hairline that rounding can leave at the bottom edge. */
+.scene-land {
+  height: calc(100% + 1px);
+}
+
+.scene-sun {
+  fill: var(--orange-70);
+  animation: rise 1.4s var(--ease);
+}
+
+.scene-clouds {
+  fill: var(--cream);
+}
+
+.scene-clouds path {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.scene-clouds path:last-child {
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+/* The plane flies in once and stops at the end of its trail. */
+.flight {
+  position: absolute;
+  width: 176px;
+  height: 130px;
+  color: var(--cream);
+}
+
+.flight-trail {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+  animation: draw 2.4s 0.3s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+
+.flight-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  offset-path: path('M4 124C60 102 120 58 180 -14');
+  offset-distance: 100%;
+  animation: fly 2.4s 0.3s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+
+@keyframes rise {
+  from { transform: translateY(30%); }
+}
+
+@keyframes drift {
+  to { transform: translateX(46px); }
+}
+
+@keyframes draw {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+
+@keyframes fly {
+  from { offset-distance: 0%; }
+}
+
+@media (max-width: 56rem) {
+  .scene-clouds {
+    display: none;
+  }
+
+  .hero-grid {
+    padding-block: 8.5rem 7rem;
+  }
+
+  .hero-short .hero-grid {
+    gap: 0;
+  }
+
+  .hero .flight {
+    top: -0.4rem;
+  }
+
+  .hero-short .flight {
+    top: -1rem;
+    right: 3rem;
+  }
+}
+
+/* Phones: a shorter hero, so the packed apps show on the first screen. */
+@media (max-width: 40rem) {
+  .hero-grid {
+    gap: 1.5rem;
+    padding-block: 5.75rem 2.25rem;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-copy > p {
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .hero-copy > .pass {
+    margin-top: 1rem;
+  }
+
+  .hero:not(.hero-short) .flight {
+    display: none;
+  }
+
+  .hero-short .hero-grid {
+    padding-bottom: 3rem;
+  }
+
+  .hero-short .hero-art {
+    min-height: 3rem;
+  }
+}

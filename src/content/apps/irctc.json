@@ -1,0 +1,20 @@
+{
+  "name": "IRCTC Rail Connect",
+  "url": "https://www.irctc.co.in/",
+  "stores": {
+    "ios": 1386197253,
+    "android": "cris.org.in.prs.ima"
+  },
+  "web": true,
+  "summary": "The official way to book Indian Railways tickets. Set up your account before you travel.",
+  "bestFor": "Booking Indian trains at the source",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "IN"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

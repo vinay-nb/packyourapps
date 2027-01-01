@@ -1,0 +1,18 @@
+{
+  "name": "Airbnb",
+  "url": "https://www.airbnb.com/",
+  "stores": {
+    "ios": 401626263,
+    "android": "com.airbnb.android"
+  },
+  "web": true,
+  "summary": "Homes and private rooms, useful for groups and longer stays.",
+  "bestFor": "Groups, families and longer stays",
+  "categories": [
+    "stays"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

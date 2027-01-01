@@ -1,0 +1,45 @@
+{
+  "name": "packyourapps",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "icons": "node scripts/fetch-icons.mjs",
+    "messages": "node --env-file-if-exists=.env scripts/read-messages.mjs",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && cf deploy --prebuilt --secrets-file .env"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/react": "^7.1.13",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "@fontsource/krona-one": "^6.0.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.5.8",
+    "lucide-react": "^1.98.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    },
+    "ws": "^8.23.4"
+  }
+}

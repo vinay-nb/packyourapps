@@ -1,0 +1,18 @@
+{
+  "name": "DeepL",
+  "url": "https://www.deepl.com/",
+  "stores": {
+    "ios": 1552407475,
+    "android": "com.deepl.mobiletranslator"
+  },
+  "web": true,
+  "summary": "Natural-sounding translations, good for longer messages and emails.",
+  "bestFor": "Messages and emails that need to sound natural",
+  "categories": [
+    "translation"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

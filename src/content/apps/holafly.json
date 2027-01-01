@@ -1,0 +1,18 @@
+{
+  "name": "Holafly",
+  "url": "https://esim.holafly.com/",
+  "stores": {
+    "ios": 1629600786,
+    "android": "com.holafly.holafly"
+  },
+  "web": true,
+  "summary": "eSIMs centred on unlimited-data plans priced by the day.",
+  "bestFor": "Heavy data users who want an unlimited plan",
+  "categories": [
+    "esim"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

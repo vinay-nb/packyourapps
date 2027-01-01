@@ -1,0 +1,30 @@
+{
+  "name": "Citymapper",
+  "url": "https://citymapper.com/",
+  "stores": {
+    "ios": 469463298,
+    "android": "com.citymapper.app.release"
+  },
+  "web": true,
+  "summary": "Clear step-by-step public transport directions in major cities.",
+  "bestFor": "Finding the fastest route in a big city",
+  "categories": [
+    "transit",
+    "maps"
+  ],
+  "countries": [
+    "JP",
+    "SG",
+    "KR",
+    "US",
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "AU"
+  ],
+  "cost": "extra",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

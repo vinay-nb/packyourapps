@@ -1,0 +1,20 @@
+{
+  "name": "112 India",
+  "url": "https://112.gov.in/",
+  "stores": {
+    "ios": 1441951304,
+    "android": "in.cdac.ners.psa.mobile.android.national"
+  },
+  "web": false,
+  "summary": "The official app for India's single emergency number.",
+  "bestFor": "Reaching police, fire or medical help in India",
+  "categories": [
+    "safety"
+  ],
+  "countries": [
+    "IN"
+  ],
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

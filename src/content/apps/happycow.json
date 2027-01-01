@@ -1,0 +1,19 @@
+{
+  "name": "HappyCow",
+  "url": "https://www.happycow.net/",
+  "stores": {
+    "ios": 435871950,
+    "android": "com.hcceg.veg.compassionfree"
+  },
+  "web": true,
+  "summary": "Finds vegan and vegetarian food almost anywhere.",
+  "bestFor": "Vegan and vegetarian travellers",
+  "categories": [
+    "explore"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "no",
+  "keywords": "food restaurant vegan eat",
+  "checked": "2027-01-01"
+}

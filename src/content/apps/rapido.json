@@ -1,0 +1,20 @@
+{
+  "name": "Rapido",
+  "url": "https://www.rapido.bike/",
+  "stores": {
+    "ios": 1198464606,
+    "android": "com.rapido.passenger"
+  },
+  "web": false,
+  "summary": "Bike taxis, autos and cabs in India. Handy for short trips through traffic.",
+  "bestFor": "Short solo trips through heavy traffic",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "IN"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

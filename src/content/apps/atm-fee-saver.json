@@ -1,0 +1,19 @@
+{
+  "name": "ATM Fee Saver",
+  "url": "https://atmfeesaver.com/",
+  "stores": {
+    "ios": 1664207353,
+    "android": "com.atmfee"
+  },
+  "web": false,
+  "summary": "Finds cash machines abroad with no fee or a low fee.",
+  "bestFor": "Places where you still need cash",
+  "categories": [
+    "money"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "keywords": "atm cash withdraw cash machine",
+  "checked": "2027-01-01"
+}

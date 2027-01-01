@@ -1,0 +1,23 @@
+{
+  "name": "redBus",
+  "url": "https://www.redbus.in/",
+  "stores": {
+    "ios": 733712604,
+    "android": "in.redbus.android"
+  },
+  "web": true,
+  "summary": "Intercity bus tickets with seat selection and operator ratings.",
+  "bestFor": "Choosing your seat on a long-distance bus",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "IN",
+    "MY",
+    "SG",
+    "ID"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,36 @@
+---
+import ContactForm from '../components/ContactForm';
+import PageIntro from '../components/PageIntro.astro';
+import { supportEmail } from '../data/contact';
+import { siteName } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Contact us"
+  description={`Ask a question, report wrong app details, or get your app featured on ${siteName}.`}
+>
+  <PageIntro title="Contact us" text="Questions, corrections, or an app you'd like featured? Write to us." />
+  <div class="wrap contact">
+    <ContactForm client:load />
+    <div class="contact-other">
+      <section>
+        <h2>Prefer email?</h2>
+        <p>Write to us at <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
+      </section>
+      <section>
+        <h2>Feature your app</h2>
+        <p>
+          Choose "Feature my app" and send us a link to it. Tell us who it's for and which countries
+          it works in. If an app pays to be featured, it's marked Sponsored.
+        </p>
+      </section>
+      <section>
+        <h2>Need help with a booking?</h2>
+        <p>
+          {siteName} only lists apps. For bookings, payments or refunds, contact the app you used.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>

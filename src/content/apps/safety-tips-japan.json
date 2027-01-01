@@ -1,0 +1,21 @@
+{
+  "name": "Safety tips",
+  "url": "https://www.japan.travel/en/plan/emergencies/",
+  "stores": {
+    "ios": 858357174,
+    "android": "jp.co.rcsc.safetyTips.android"
+  },
+  "web": false,
+  "summary": "Earthquake, tsunami and weather warnings for visitors to Japan.",
+  "bestFor": "Earthquake and tsunami alerts in English",
+  "categories": [
+    "safety"
+  ],
+  "countries": [
+    "JP"
+  ],
+  "cost": "free",
+  "offline": "no",
+  "keywords": "typhoon tsunami",
+  "checked": "2027-01-01"
+}

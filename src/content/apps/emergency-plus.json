@@ -1,0 +1,20 @@
+{
+  "name": "Emergency+",
+  "url": "https://www.emergencyplus.com.au/",
+  "stores": {
+    "ios": 691814685,
+    "android": "com.threesixtyentertainment.nesn"
+  },
+  "web": false,
+  "summary": "Australia's official emergency app. It helps you tell Triple Zero where you are.",
+  "bestFor": "Telling Triple Zero exactly where you are",
+  "categories": [
+    "safety"
+  ],
+  "countries": [
+    "AU"
+  ],
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

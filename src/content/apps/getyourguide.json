@@ -1,0 +1,18 @@
+{
+  "name": "GetYourGuide",
+  "url": "https://www.getyourguide.com/",
+  "stores": {
+    "ios": 705079381,
+    "android": "com.getyourguide.android"
+  },
+  "web": true,
+  "summary": "Tours, day trips and attraction tickets.",
+  "bestFor": "Booking a guided tour or day trip",
+  "categories": [
+    "explore"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

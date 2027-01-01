@@ -1,0 +1,22 @@
+{
+  "name": "Gojek",
+  "url": "https://www.gojek.com/",
+  "stores": {
+    "ios": 944875099,
+    "android": "com.gojek.app"
+  },
+  "web": false,
+  "summary": "Motorbike taxis, cars and deliveries in Indonesia, plus car rides in Singapore.",
+  "bestFor": "Quick motorbike rides in Indonesia",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "ID",
+    "SG"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "food delivery",
+  "checked": "2027-01-01"
+}

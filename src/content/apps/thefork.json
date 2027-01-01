@@ -1,0 +1,25 @@
+{
+  "name": "TheFork",
+  "url": "https://www.thefork.com/",
+  "stores": {
+    "ios": 424850908,
+    "android": "com.lafourchette.lafourchette"
+  },
+  "web": true,
+  "summary": "Restaurant bookings in Europe, often with discounts.",
+  "bestFor": "Booking a table in France, Italy or Spain",
+  "categories": [
+    "explore"
+  ],
+  "countries": [
+    "FR",
+    "IT",
+    "ES",
+    "GB",
+    "DE"
+  ],
+  "cost": "free",
+  "offline": "no",
+  "keywords": "food restaurant dinner eat table",
+  "checked": "2027-01-01"
+}

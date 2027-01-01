@@ -1,0 +1,88 @@
+.select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  height: 2.85rem;
+  padding-inline: 1rem;
+  background: var(--orange-15);
+  border: 0;
+  border-radius: 1rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* The field shows hover, focus and open states with a deeper tint instead of a ring. */
+.select-button:hover,
+.select-button:focus-visible,
+.select-button[aria-expanded='true'] {
+  outline: none;
+  background: var(--orange-40);
+}
+
+.select-button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-button svg {
+  flex: none;
+  transition: rotate 0.25s var(--ease);
+}
+
+.select-button[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
+
+.select-menu {
+  position: absolute;
+  inset: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.4rem;
+  background: var(--cream);
+  border: 0;
+  border-radius: 1.1rem;
+  box-shadow: 0 14px 36px rgb(43 18 6 / 0.24);
+  color: var(--ink);
+  scrollbar-width: thin;
+  scrollbar-color: var(--orange-40) transparent;
+  animation: unfold 0.18s var(--ease);
+}
+
+.select-menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 2.75rem;
+  padding-inline: 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select-menu li[data-active] {
+  background: var(--orange-15);
+}
+
+.select-menu li[aria-selected='true'] {
+  font-weight: 700;
+}
+
+.select-menu li[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

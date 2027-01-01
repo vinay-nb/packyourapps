@@ -1,0 +1,20 @@
+---
+import Destinations from '../components/Destinations.astro';
+import Home from '../components/Home';
+import Promises from '../components/Promises.astro';
+import Base from '../layouts/Base.astro';
+import { getAllApps } from '../lib/apps';
+import { siteSchema } from '../lib/schema';
+
+const apps = await getAllApps();
+---
+
+<Base
+  title="Best travel apps for every country"
+  schema={[siteSchema(Astro.site)]}
+  description="Find the right travel apps for flights, cabs, trains, maps, translation, money and eSIMs. Filter by country, device and offline use."
+>
+  <Home apps={apps} client:load />
+  <Destinations apps={apps} />
+  <Promises />
+</Base>

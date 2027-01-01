@@ -1,0 +1,18 @@
+{
+  "name": "Moovit",
+  "url": "https://moovitapp.com/",
+  "stores": {
+    "ios": 498477945,
+    "android": "com.tranzmate"
+  },
+  "web": true,
+  "summary": "Bus, metro and train directions in thousands of cities, with alerts for your stop.",
+  "bestFor": "Cities that other transport apps miss",
+  "categories": [
+    "transit"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

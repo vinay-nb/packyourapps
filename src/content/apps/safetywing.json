@@ -1,0 +1,20 @@
+{
+  "name": "SafetyWing",
+  "url": "https://safetywing.com/",
+  "stores": {
+    "ios": 1574203583,
+    "android": "com.safetywing.nomadinsurance"
+  },
+  "web": true,
+  "summary": "Travel medical insurance for trips and long stays abroad.",
+  "bestFor": "Long trips and remote workers",
+  "categories": [
+    "safety",
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "travel insurance medical health",
+  "checked": "2027-01-01"
+}

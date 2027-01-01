@@ -1,0 +1,24 @@
+{
+  "name": "Trainline",
+  "url": "https://www.thetrainline.com/",
+  "stores": {
+    "ios": 334235181,
+    "android": "com.thetrainline"
+  },
+  "web": true,
+  "summary": "Train and coach tickets across the UK and much of Europe in one app.",
+  "bestFor": "Booking trains in several European countries",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

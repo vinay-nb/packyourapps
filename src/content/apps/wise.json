@@ -1,0 +1,19 @@
+{
+  "name": "Wise",
+  "url": "https://wise.com/",
+  "stores": {
+    "ios": 612261027,
+    "android": "com.transferwise.android"
+  },
+  "web": true,
+  "summary": "Hold and spend many currencies with clear fees. Availability depends on where you live.",
+  "bestFor": "Seeing the exchange fee before you pay",
+  "categories": [
+    "money"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "cash card",
+  "checked": "2027-01-01"
+}

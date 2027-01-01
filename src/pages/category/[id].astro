@@ -1,0 +1,38 @@
+---
+import Directory from '../../components/Directory';
+import PageIntro from '../../components/PageIntro.astro';
+import { categories } from '../../data/categories';
+import Base from '../../layouts/Base.astro';
+import { getAppsByCategory } from '../../lib/apps';
+import { rankApps } from '../../lib/rank';
+import { appListSchema, breadcrumbSchema } from '../../lib/schema';
+import { emptyFilters } from '../../lib/types';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { id: category.id }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const apps = await getAppsByCategory(category.id);
+const ranked = rankApps(apps, { ...emptyFilters, category: category.id });
+const heading = category.title[0].toUpperCase() + category.title.slice(1);
+---
+
+<Base
+  title={`Best ${category.title}`}
+  description={`${category.blurb} Compare ${apps.length} travel apps by country, device, cost and offline use.`}
+  schema={[
+    breadcrumbSchema(Astro.site, heading, `/category/${category.id}/`),
+    appListSchema(heading, ranked),
+  ]}
+>
+  <PageIntro title={heading} text={category.blurb} />
+  <div class="wrap">
+    <Directory
+      apps={apps}
+      heading="Find the right one"
+      locked={{ category: category.id }}
+      client:load
+    />
+  </div>
+</Base>

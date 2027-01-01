@@ -1,0 +1,19 @@
+{
+  "name": "Bounce",
+  "url": "https://bounce.com/",
+  "stores": {
+    "ios": 1444570755,
+    "android": "com.usebounce"
+  },
+  "web": true,
+  "summary": "Book a shop or hotel nearby to look after your bags for the day.",
+  "bestFor": "The hours between checkout and your flight",
+  "categories": [
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "luggage storage left luggage locker bags",
+  "checked": "2027-01-01"
+}

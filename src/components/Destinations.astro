@@ -1,0 +1,103 @@
+---
+import { countries, getCountry } from '../data/countries';
+import { posters } from '../data/posters';
+import { filterApps } from '../lib/filter';
+import { emptyFilters, type TravelApp } from '../lib/types';
+
+const { apps } = Astro.props as { apps: TravelApp[] };
+const featured = posters.map((poster) => ({
+  ...poster,
+  ...getCountry(poster.country),
+  appCount: filterApps(apps, { ...emptyFilters, country: poster.country }).length,
+}));
+const others = countries.filter(({ code }) => !posters.some(({ country }) => country === code));
+---
+
+<section id="countries">
+  <div class="wrap">
+    <h2>Where to next?</h2>
+    <ul class="posters">
+      {featured.map(({ slug, name, appCount, sky, sun, layers }) => (
+        <li>
+          <a href={`/country/${slug}/`}>
+            <svg viewBox="0 0 360 230" aria-hidden="true" style={`background: ${sky}`}>
+              <circle class="sun" cx={sun.x} cy="92" r="52" fill={sun.color} />
+              {layers.map(({ color, path }) => <path fill={color} d={path} />)}
+            </svg>
+            <b>{name}</b>
+            <span>{appCount} apps</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul class="others">
+      {others.map(({ slug, name }) => <li><a href={`/country/${slug}/`}>{name}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-block: 5rem;
+    background: var(--glass-15);
+  }
+  h2 {
+    margin-bottom: 2rem;
+  }
+  .posters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 2.1rem 1.5rem;
+  }
+  .posters a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+  svg {
+    display: block;
+    grid-column: 1 / -1;
+    width: 100%;
+    border: 10px solid var(--cream);
+    border-radius: 1.6rem;
+    transition: scale 0.5s var(--ease);
+  }
+  .sun {
+    transition: transform 0.7s var(--ease);
+  }
+  a:hover svg {
+    scale: 1.02;
+  }
+  a:hover .sun {
+    transform: translateY(-16px);
+  }
+  b {
+    padding-left: 0.5rem;
+    font: 1.3rem/1.2 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  span {
+    padding-right: 0.5rem;
+    font-weight: 600;
+  }
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+  }
+  .others a {
+    display: block;
+    padding: 0.65rem 1.1rem;
+    background: var(--cream);
+    border-radius: 99px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .others a:hover {
+    background: var(--orange);
+  }
+</style>

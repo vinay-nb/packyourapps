@@ -1,0 +1,52 @@
+---
+import { getCategory } from '../data/categories';
+import type { PackedApp } from '../lib/packing';
+
+interface Props {
+  place: string;
+  packed: PackedApp[];
+}
+const { place, packed } = Astro.props;
+---
+
+<section>
+  <h2>Which apps do you need in {place}?</h2>
+  <dl>
+    {packed.map(({ app, category }) => (
+      <div>
+        <dt><a href={`/category/${category}/`}>{getCategory(category).label}</a></dt>
+        <dd><b>{app.name}</b> {app.summary}</dd>
+        <dd>Best for: {app.bestFor}.</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  section {
+    padding-bottom: 5rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 2rem 3rem;
+    margin-top: 2rem;
+  }
+  dt {
+    margin-bottom: 0.3rem;
+    font-weight: 700;
+  }
+  dt a {
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  dd {
+    color: var(--muted);
+  }
+  dd b {
+    display: block;
+    color: var(--ink);
+    font-size: 1.25rem;
+  }
+</style>

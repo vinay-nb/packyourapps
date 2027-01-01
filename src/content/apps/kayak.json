@@ -1,0 +1,20 @@
+{
+  "name": "KAYAK",
+  "url": "https://www.kayak.com/",
+  "stores": {
+    "ios": 305204535,
+    "android": "com.kayak.android"
+  },
+  "web": true,
+  "summary": "Compares flights, hotels and car hire, with price alerts.",
+  "bestFor": "Comparing flights, hotels and car hire together",
+  "categories": [
+    "flights",
+    "stays"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "car rental car hire",
+  "checked": "2027-01-01"
+}

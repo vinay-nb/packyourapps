@@ -1,0 +1,13 @@
+---
+import MyKit from '../components/MyKit';
+import PageIntro from '../components/PageIntro.astro';
+import Base from '../layouts/Base.astro';
+import { getAllApps } from '../lib/apps';
+
+const apps = await getAllApps();
+---
+
+<Base isHidden title="My kit" description="The travel apps you've saved for your next trip.">
+  <PageIntro title="My kit" text="Everything for your trip in one place. Apps you save stay in this browser, on this device." />
+  <div class="wrap kit-page"><MyKit apps={apps} client:load /></div>
+</Base>

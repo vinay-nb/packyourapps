@@ -1,0 +1,17 @@
+{
+  "name": "Flighty",
+  "url": "https://flighty.com/",
+  "stores": {
+    "ios": 1358823008
+  },
+  "web": false,
+  "summary": "Flight tracker with quick alerts for delays and gate changes.",
+  "bestFor": "Frequent flyers with an iPhone who want fast delay alerts",
+  "categories": [
+    "flights"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

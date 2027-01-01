@@ -1,0 +1,20 @@
+{
+  "name": "Klook",
+  "url": "https://www.klook.com/",
+  "stores": {
+    "ios": 961850126,
+    "android": "com.klook"
+  },
+  "web": true,
+  "summary": "Attraction tickets, rail passes and transfers, strongest in Asia.",
+  "bestFor": "Theme parks, rail passes and attractions in Asia",
+  "categories": [
+    "explore",
+    "trains"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "jr pass rail pass japan rail pass",
+  "checked": "2027-01-01"
+}

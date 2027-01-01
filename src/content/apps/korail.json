@@ -1,0 +1,20 @@
+{
+  "name": "KORAIL+",
+  "url": "https://www.korail.com/",
+  "stores": {
+    "ios": 1000558562,
+    "android": "com.korail.talk"
+  },
+  "web": true,
+  "summary": "The official app for KTX and other Korean trains. It was called KorailTalk.",
+  "bestFor": "Booking KTX trains in South Korea",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "KR"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

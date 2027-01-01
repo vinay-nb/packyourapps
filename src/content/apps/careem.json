@@ -1,0 +1,21 @@
+{
+  "name": "Careem",
+  "url": "https://www.careem.com/",
+  "stores": {
+    "ios": 592978487,
+    "android": "com.careem.acma"
+  },
+  "web": false,
+  "summary": "Rides, food and everyday services in the UAE and nearby countries.",
+  "bestFor": "Rides and food delivery from one app in the UAE",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "AE"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "food delivery",
+  "checked": "2027-01-01"
+}

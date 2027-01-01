@@ -1,0 +1,18 @@
+{
+  "name": "Organic Maps",
+  "url": "https://organicmaps.app/",
+  "stores": {
+    "ios": 1567437057,
+    "android": "app.organicmaps"
+  },
+  "web": false,
+  "summary": "Offline maps with hiking and cycling routes, and no ads or tracking.",
+  "bestFor": "Hiking and remote places with no signal",
+  "categories": [
+    "maps"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

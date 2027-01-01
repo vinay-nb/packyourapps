@@ -1,0 +1,26 @@
+{
+  "name": "FlixBus",
+  "url": "https://global.flixbus.com/",
+  "stores": {
+    "ios": 778437357,
+    "android": "de.flixbus.app"
+  },
+  "web": true,
+  "summary": "Low-cost long-distance coaches with e-tickets.",
+  "bestFor": "Long trips on a small budget",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "US",
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "IN"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "First Aid: American Red Cross",
+  "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/mobile-apps.html",
+  "stores": {
+    "ios": 529160691,
+    "android": "com.cube.arc.fa"
+  },
+  "web": false,
+  "summary": "Step-by-step first aid guidance. Emergency calling is set up for the US.",
+  "bestFor": "Knowing what to do until help arrives",
+  "categories": [
+    "safety"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

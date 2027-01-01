@@ -1,0 +1,27 @@
+{
+  "name": "Omio",
+  "url": "https://www.omio.com/",
+  "stores": {
+    "ios": 885372509,
+    "android": "com.goeuro.rosie"
+  },
+  "web": true,
+  "summary": "Compares trains, buses and flights for the same journey.",
+  "bestFor": "Comparing a train, bus and flight side by side",
+  "categories": [
+    "trains",
+    "flights"
+  ],
+  "countries": [
+    "US",
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "JP"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Japan Travel by NAVITIME",
+  "url": "https://japantravel.navitime.com/",
+  "stores": {
+    "ios": 686373726,
+    "android": "com.navitime.inbound.walk"
+  },
+  "web": true,
+  "summary": "Route planner for Japan that can take rail passes into account.",
+  "bestFor": "Getting the most from a Japan rail pass",
+  "categories": [
+    "transit",
+    "trains"
+  ],
+  "countries": [
+    "JP"
+  ],
+  "cost": "extra",
+  "offline": "yes",
+  "keywords": "jr pass japan rail pass",
+  "checked": "2027-01-01"
+}

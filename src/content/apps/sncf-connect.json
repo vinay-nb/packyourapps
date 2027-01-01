@@ -1,0 +1,20 @@
+{
+  "name": "SNCF Connect",
+  "url": "https://www.sncf-connect.com/",
+  "stores": {
+    "ios": 343889987,
+    "android": "com.vsct.vsc.mobile.horaireetresa.android"
+  },
+  "web": true,
+  "summary": "The official app for French trains, including TGV and regional services.",
+  "bestFor": "Booking TGV and regional trains in France",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "FR"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

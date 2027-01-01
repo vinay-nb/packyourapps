@@ -1,0 +1,26 @@
+{
+  "name": "12Go",
+  "url": "https://12go.asia/",
+  "stores": {
+    "ios": 1492054704,
+    "android": "co.go12.ticketapp"
+  },
+  "web": true,
+  "summary": "Trains, buses and ferries around Asia, including many island routes.",
+  "bestFor": "Island trips that mix a bus and a ferry",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "TH",
+    "VN",
+    "ID",
+    "MY",
+    "SG",
+    "JP",
+    "IN"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "AllTrails",
+  "url": "https://www.alltrails.com/",
+  "stores": {
+    "ios": 405075943,
+    "android": "com.alltrails.alltrails"
+  },
+  "web": true,
+  "summary": "Hiking trails with reviews, photos and difficulty ratings.",
+  "bestFor": "Choosing a hike that suits your level",
+  "categories": [
+    "explore",
+    "maps"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "paid",
+  "keywords": "hike walking",
+  "checked": "2027-01-01"
+}

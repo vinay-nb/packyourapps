@@ -1,0 +1,19 @@
+{
+  "name": "what3words",
+  "url": "https://what3words.com/",
+  "stores": {
+    "ios": 657878530,
+    "android": "com.what3words.android"
+  },
+  "web": true,
+  "summary": "Turns any spot into three words, useful for meeting points without an address.",
+  "bestFor": "Meeting at a spot that has no address",
+  "categories": [
+    "maps",
+    "safety"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

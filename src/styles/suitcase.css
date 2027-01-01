@@ -1,0 +1,187 @@
+.suitcase {
+  position: relative;
+  z-index: 2;
+  max-width: 33.75rem;
+  margin-inline: auto;
+  filter: drop-shadow(0 26px 26px rgb(43 18 6 / 0.26));
+}
+
+.suitcase-lid {
+  margin-inline: 1.1rem;
+  padding: 1.1rem 1.1rem 1.4rem;
+  background: var(--orange-15);
+  border: 11px solid var(--cream);
+  border-bottom-width: 4px;
+  border-radius: 2.1rem 2.1rem 0.5rem 0.5rem;
+}
+
+.suitcase-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+/* An airport flip board. Long names get more, narrower flaps. */
+.flaps {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--flaps), minmax(0, 1fr));
+  gap: clamp(2px, 1%, 5px);
+  perspective: 500px;
+}
+
+.flaps span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(var(--ink) 49%, var(--muted) 49% 51%, #3a1a0b 51%);
+  border-radius: 0.4rem;
+  color: var(--cream);
+  font: min(1.55rem, calc(56cqw / var(--flaps))) / 1 var(--font-display);
+  animation: flip 0.5s ease-out backwards;
+}
+
+.suitcase-hinge {
+  display: flex;
+  justify-content: space-between;
+  height: 14px;
+  padding-inline: 17%;
+  background: var(--orange-40);
+}
+
+.suitcase-hinge i {
+  width: 46px;
+  background: var(--ink);
+  border-radius: 3px;
+}
+
+.suitcase-base {
+  padding: 1.1rem;
+  background: var(--cream);
+  border-radius: 0.6rem 0.6rem 2.4rem 2.4rem;
+}
+
+.suitcase-base ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--orange);
+  border-radius: 0.6rem 0.6rem 1.5rem 1.5rem;
+  box-shadow: inset 0 10px 18px rgb(43 18 6 / 0.16);
+}
+
+.suitcase-base li {
+  animation: pack 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+.suitcase-base a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 7rem;
+  padding: 0.75rem;
+  background: var(--cream);
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 rgb(43 18 6 / 0.14);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: translate 0.2s;
+}
+
+.suitcase-base a:hover {
+  translate: 0 -4px;
+}
+
+.suitcase-base svg,
+.suitcase-base img {
+  margin-bottom: auto;
+  color: var(--orange);
+}
+
+/* The faint edge keeps white icons visible on the cream tile. */
+.suitcase-base img {
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px rgb(43 18 6 / 0.1);
+}
+
+.suitcase-base b {
+  margin-top: 0.6rem;
+  font-size: 0.94rem;
+}
+
+.suitcase-handle {
+  width: 130px;
+  height: 24px;
+  margin-inline: auto;
+  border: 11px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+
+@keyframes flip {
+  from { transform: rotateX(-90deg); }
+  60% { transform: rotateX(18deg); }
+}
+
+/* Apps stay visible while they drop in. Fading them in would delay the page's main content. */
+@keyframes pack {
+  from { transform: translateY(-18px) rotate(-5deg); }
+}
+
+/* Phones: the same suitcase, packed tighter. Three apps a row, in two rows. */
+@media (max-width: 40rem) {
+  .suitcase-lid {
+    padding: 0.6rem 0.8rem 0.8rem;
+    border-width: 8px 8px 4px;
+    border-radius: 1.6rem 1.6rem 0.5rem 0.5rem;
+  }
+
+  .suitcase-label {
+    margin-bottom: 0.4rem;
+  }
+
+  .flaps span {
+    aspect-ratio: 1;
+  }
+
+  .suitcase-base {
+    padding: 0.6rem;
+    border-radius: 0.6rem 0.6rem 1.7rem 1.7rem;
+  }
+
+  .suitcase-base ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border-radius: 0.5rem 0.5rem 1.2rem 1.2rem;
+  }
+
+  .suitcase-base a {
+    min-height: 5.9rem;
+    padding: 0.55rem;
+    border-radius: 0.8rem;
+  }
+
+  .suitcase-base img {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .suitcase-base b {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .suitcase-base span {
+    font-size: 0.75rem;
+  }
+
+  .suitcase-handle {
+    display: none;
+  }
+}

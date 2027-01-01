@@ -1,0 +1,20 @@
+{
+  "name": "SmartEX",
+  "url": "https://smart-ex.jp/en/",
+  "stores": {
+    "ios": 1253336330,
+    "android": "jp.co.jr_central.exreserve.or"
+  },
+  "web": true,
+  "summary": "Book Tokaido, Sanyo and Kyushu Shinkansen seats from your phone.",
+  "bestFor": "Booking the Tokyo to Osaka bullet train yourself",
+  "categories": [
+    "trains"
+  ],
+  "countries": [
+    "JP"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

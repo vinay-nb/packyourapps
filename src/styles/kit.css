@@ -1,0 +1,97 @@
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  background: var(--orange-15);
+  border: 0;
+  border-radius: 99px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.share:hover {
+  background: var(--orange-40);
+}
+
+/* Floats over every page once something is saved. */
+.kit-bar {
+  position: fixed;
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.kit-bar a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.5rem 0.4rem 1rem;
+  background: var(--ink);
+  border-radius: 99px;
+  box-shadow: 0 12px 28px rgb(43 18 6 / 0.3);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  animation: kit-bar-in 0.4s var(--spring);
+}
+
+.kit-bar b {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.7rem;
+  padding-inline: 1rem;
+  background: var(--orange);
+  border-radius: 99px;
+  color: var(--ink);
+}
+
+.kit-bar-logo {
+  --mark: var(--orange);
+  --cutout: var(--ink);
+  width: 1.9rem;
+  animation: kit-bar-logo 0.5s var(--spring);
+}
+
+@keyframes kit-bar-in {
+  from { transform: translateY(150%); }
+}
+
+@keyframes kit-bar-logo {
+  from { transform: rotate(-35deg) scale(1.35); }
+}
+
+/* The kit page */
+/* Saved apps appear after the page loads. This space stops the footer from jumping. */
+.kit-page {
+  min-height: 80svh;
+}
+
+.kit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-block: 1.5rem;
+}
+
+.kit-actions h2 {
+  margin-right: auto;
+}
+
+.kit-actions button {
+  border: 0;
+  cursor: pointer;
+}
+
+.kit-cards {
+  padding-bottom: 5rem;
+}

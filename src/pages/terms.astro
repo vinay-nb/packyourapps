@@ -1,0 +1,104 @@
+---
+import PageIntro from '../components/PageIntro.astro';
+import { supportEmail } from '../data/contact';
+import { countries } from '../data/countries';
+import { siteName } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Terms and conditions" description={`The terms for using ${siteName}, and how we handle your details.`}>
+  <PageIntro title="Terms and conditions" text={`The rules for using ${siteName}, in plain words.`} />
+  <article class="wrap">
+    <p>Last updated: <time datetime="2027-01-01">1 January 2027</time>. By using {siteName}, you agree to these terms.</p>
+
+    <h2>What {siteName} does</h2>
+    <p>
+      {siteName} is a free directory of travel apps made by other companies. We don't make these apps,
+      sell their services or take bookings. When you use an app, that company's own terms and privacy
+      policy apply.
+    </p>
+
+    <h2>App details can change</h2>
+    <p>
+      "Checked" is the day we last confirmed an app's official store listing or website. Coverage,
+      prices and features can change, so check before you rely on them. Country lists only include
+      the {countries.length} countries covered here. Don't rely on {siteName} in an emergency: call the
+      local emergency number.
+    </p>
+
+    <h2>Sponsored apps</h2>
+    <p>If an app pays to be featured, it's marked Sponsored.</p>
+
+    <h2>Names, icons and trademarks</h2>
+    <p>
+      App names and icons belong to their owners, and {siteName} isn't affiliated with them. App Store
+      is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.
+      If you own an app and want its listing changed or
+      removed, <a href="/contact/?topic=correction">contact us</a>.
+    </p>
+
+    <h2>Fair use</h2>
+    <p>
+      Don't try to break, overload or misuse the site, and don't send spam or harmful content through
+      the contact form.
+    </p>
+
+    <h2 id="messages">Your details and messages</h2>
+    <ul>
+      <li>
+        When you use the contact form, we store the topic, your name, email address, message and any
+        app link you add. We use them to reply to you and deal with your request.
+      </li>
+      <li>
+        Cloudflare runs our website, Supabase stores these messages for us, and Resend emails them to
+        our support inbox.
+      </li>
+      <li>We don't sell your details or add you to a mailing list.</li>
+      <li>To see or delete what you've sent us, email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</li>
+      <li>Your kit and chosen country are saved in your own browser, not on our servers.</li>
+    </ul>
+
+    <h2>Our responsibility</h2>
+    <p>
+      {siteName} is provided as it is, without guarantees. As far as the law allows, we aren't
+      responsible for losses caused by the apps we list or by details that are out of date. Nothing
+      here limits rights that the law gives you.
+    </p>
+
+    <h2>Changes to these terms</h2>
+    <p>We may update these terms. The date at the top shows when they last changed.</p>
+
+    <h2>Contact</h2>
+    <p>
+      <a href="/contact/">Send us a message</a> or write to{' '}
+      <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  article {
+    padding-block: 2rem 5rem;
+  }
+  article > * {
+    max-width: 68ch;
+  }
+  h2 {
+    margin-block: 2.25rem 0.6rem;
+    font-size: 1.4rem;
+    scroll-margin-top: 1.5rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+  li::marker {
+    color: var(--orange);
+  }
+  a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

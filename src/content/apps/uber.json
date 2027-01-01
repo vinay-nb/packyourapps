@@ -1,0 +1,31 @@
+{
+  "name": "Uber",
+  "url": "https://www.uber.com/",
+  "stores": {
+    "ios": 368677368,
+    "android": "com.ubercab"
+  },
+  "web": true,
+  "summary": "Book a ride with the fare shown upfront. In some countries it sends a licensed taxi.",
+  "bestFor": "Using an app you already have, with the fare agreed first",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "JP",
+    "IN",
+    "KR",
+    "US",
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "AU",
+    "AE"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "airport transfer",
+  "checked": "2027-01-01"
+}

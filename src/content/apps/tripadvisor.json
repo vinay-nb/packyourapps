@@ -1,0 +1,20 @@
+{
+  "name": "Tripadvisor",
+  "url": "https://www.tripadvisor.com/",
+  "stores": {
+    "ios": 284876795,
+    "android": "com.tripadvisor.tripadvisor"
+  },
+  "web": true,
+  "summary": "Traveller reviews of sights, restaurants and hotels.",
+  "bestFor": "Checking reviews before you choose",
+  "categories": [
+    "explore",
+    "stays"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "keywords": "food restaurant eat ramen sushi attractions",
+  "checked": "2027-01-01"
+}

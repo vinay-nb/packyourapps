@@ -1,0 +1,15 @@
+{
+  "name": "Google Flights",
+  "url": "https://www.google.com/travel/flights",
+  "stores": {},
+  "web": true,
+  "summary": "Fast fare search with a price calendar and alerts when a route gets cheaper.",
+  "bestFor": "Finding the cheapest dates to fly",
+  "categories": [
+    "flights"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

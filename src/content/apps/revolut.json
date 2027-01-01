@@ -1,0 +1,19 @@
+{
+  "name": "Revolut",
+  "url": "https://www.revolut.com/",
+  "stores": {
+    "ios": 932493382,
+    "android": "com.revolut.revolut"
+  },
+  "web": true,
+  "summary": "Account and card for spending abroad. You need to live in a supported country.",
+  "bestFor": "People in supported countries who want one travel card",
+  "categories": [
+    "money"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "no",
+  "keywords": "cash card",
+  "checked": "2027-01-01"
+}

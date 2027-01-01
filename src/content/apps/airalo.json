@@ -1,0 +1,18 @@
+{
+  "name": "Airalo",
+  "url": "https://www.airalo.com/",
+  "stores": {
+    "ios": 1475911720,
+    "android": "com.mobillium.airalo"
+  },
+  "web": true,
+  "summary": "Buy a local, regional or global eSIM and land with data ready.",
+  "bestFor": "Small data plans for one country",
+  "categories": [
+    "esim"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

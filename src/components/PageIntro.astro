@@ -1,0 +1,24 @@
+---
+import Scene, { Flight } from './Scene';
+
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+const hasArt = Astro.slots.has('default');
+---
+
+<section class:list={['hero', { 'hero-short': !hasArt }]}>
+  <Scene />
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{title}</h1>
+      <p>{text}</p>
+    </div>
+    <div class="hero-art">
+      <Flight />
+      <slot />
+    </div>
+  </div>
+</section>

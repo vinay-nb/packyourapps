@@ -1,0 +1,18 @@
+{
+  "name": "Google Translate",
+  "url": "https://translate.google.com/",
+  "stores": {
+    "ios": 414706506,
+    "android": "com.google.android.apps.translate"
+  },
+  "web": true,
+  "summary": "Translates text, speech, signs and menus. Download languages to use it offline.",
+  "bestFor": "Reading signs and menus with your camera",
+  "categories": [
+    "translation"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

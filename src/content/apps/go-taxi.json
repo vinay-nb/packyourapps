@@ -1,0 +1,21 @@
+{
+  "name": "GO Taxi",
+  "url": "https://go.goinc.jp/",
+  "stores": {
+    "ios": 1254341709,
+    "android": "com.dena.automotive.taxibell"
+  },
+  "web": false,
+  "summary": "Calls licensed taxis across Japan, so you don't have to explain your pickup point by phone.",
+  "bestFor": "Paying for a taxi in Japan without cash",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "JP"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "airport transfer",
+  "checked": "2027-01-01"
+}

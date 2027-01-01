@@ -1,0 +1,20 @@
+{
+  "name": "Skyscanner",
+  "url": "https://www.skyscanner.net/",
+  "stores": {
+    "ios": 415458524,
+    "android": "net.skyscanner.android.main"
+  },
+  "web": true,
+  "summary": "Compares airlines and agents, and can search everywhere when your destination is open.",
+  "bestFor": "Flexible trips, when you only know you want to go somewhere",
+  "categories": [
+    "flights",
+    "stays"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "car rental car hire",
+  "checked": "2027-01-01"
+}

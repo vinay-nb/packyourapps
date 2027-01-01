@@ -1,0 +1,21 @@
+{
+  "name": "Welcome Suica Mobile",
+  "url": "https://www.jreast.co.jp/multi/welcomesuicamobile/",
+  "stores": {
+    "ios": 6738336566
+  },
+  "web": false,
+  "summary": "A visitor's Suica card on your iPhone, for trains, buses and shops in Japan.",
+  "bestFor": "Tapping through station gates with your iPhone",
+  "categories": [
+    "transit",
+    "money"
+  ],
+  "countries": [
+    "JP"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "pasmo ic card icoca",
+  "checked": "2027-01-01"
+}

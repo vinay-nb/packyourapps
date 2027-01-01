@@ -1,0 +1,19 @@
+{
+  "name": "Booking.com",
+  "url": "https://www.booking.com/",
+  "stores": {
+    "ios": 367003839,
+    "android": "com.booking"
+  },
+  "web": true,
+  "summary": "Hotels, guesthouses and apartments, many with free cancellation.",
+  "bestFor": "Hotels you may need to cancel",
+  "categories": [
+    "stays"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "car rental car hire",
+  "checked": "2027-01-01"
+}

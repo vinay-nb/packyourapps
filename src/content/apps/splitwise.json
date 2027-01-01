@@ -1,0 +1,18 @@
+{
+  "name": "Splitwise",
+  "url": "https://www.splitwise.com/",
+  "stores": {
+    "ios": 458023433,
+    "android": "com.Splitwise.SplitwiseMobile"
+  },
+  "web": true,
+  "summary": "Tracks who paid for what on group trips, and who owes whom.",
+  "bestFor": "Groups who share costs over a long trip",
+  "categories": [
+    "money"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

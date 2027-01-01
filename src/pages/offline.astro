@@ -1,0 +1,26 @@
+---
+import Directory from '../components/Directory';
+import PageIntro from '../components/PageIntro.astro';
+import Base from '../layouts/Base.astro';
+import { getOfflineApps } from '../lib/apps';
+
+const apps = await getOfflineApps();
+---
+
+<Base
+  title="Travel apps that work offline"
+  description="Maps, translation and trip planning apps that keep working without a signal or roaming data."
+>
+  <PageIntro
+    title="Apps that work offline"
+    text="No signal, no roaming, no problem. Download what you need while you still have Wi-Fi."
+  />
+  <div class="wrap">
+    <Directory
+      apps={apps}
+      heading="Download before you go"
+      locked={{ offlineOnly: true }}
+      client:load
+    />
+  </div>
+</Base>

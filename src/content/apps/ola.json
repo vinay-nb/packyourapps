@@ -1,0 +1,20 @@
+{
+  "name": "Ola",
+  "url": "https://www.olacabs.com/",
+  "stores": {
+    "ios": 539179365,
+    "android": "com.olacabs.customer"
+  },
+  "web": false,
+  "summary": "Cabs, autos and bikes across Indian cities.",
+  "bestFor": "Booking cabs, autos and bike taxis in one place",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "IN"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

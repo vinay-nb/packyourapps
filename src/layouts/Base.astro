@@ -1,0 +1,74 @@
+---
+import displayFont from '@fontsource/krona-one/files/krona-one-latin-400-normal.woff2?url&no-inline';
+import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url&no-inline';
+import '@fontsource/krona-one/latin-400.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '../styles/base.css';
+import '../styles/select.css';
+import '../styles/hero.css';
+import '../styles/flight.css';
+import '../styles/boarding-pass.css';
+import '../styles/suitcase.css';
+import '../styles/directory.css';
+import '../styles/cards.css';
+import '../styles/kit.css';
+import '../styles/contact.css';
+import CruisingPlane from '../components/CruisingPlane.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { siteName } from '../data/site';
+import { type Schema, toJsonLd } from '../lib/schema';
+
+interface Props {
+  /** The site's name is added after this. */
+  title: string;
+  description: string;
+  /** Keeps personal and error pages out of search results. */
+  isHidden?: boolean;
+  schema?: Schema[];
+}
+const { title, description, isHidden = false, schema = [] } = Astro.props;
+const fullTitle = `${title} | ${siteName}`;
+
+// Leaves out ?to= and ?apps=, so shared links all count as one page.
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = Astro.site && new URL('/share.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <meta name="description" content={description} />
+    {isHidden ? <meta name="robots" content="noindex" /> : canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {shareImage && (
+      <>
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={`${siteName}: land with the right apps`} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    <meta name="theme-color" content="#ff6115" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {schema.length > 0 && (
+      <script type="application/ld+json" is:inline set:html={toJsonLd(schema)} />
+    )}
+  </head>
+  <body>
+    <CruisingPlane />
+    <SiteHeader />
+    <main><slot /></main>
+    <SiteFooter />
+  </body>
+</html>

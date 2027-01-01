@@ -1,0 +1,21 @@
+{
+  "name": "DB Navigator",
+  "url": "https://www.bahn.de/",
+  "stores": {
+    "ios": 343555245,
+    "android": "de.hafas.android.db"
+  },
+  "web": true,
+  "summary": "Deutsche Bahn's own app for German train times, tickets and live delays.",
+  "bestFor": "Live train times and delays in Germany",
+  "categories": [
+    "trains",
+    "transit"
+  ],
+  "countries": [
+    "DE"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

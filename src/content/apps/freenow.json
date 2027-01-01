@@ -1,0 +1,24 @@
+{
+  "name": "FREENOW",
+  "url": "https://www.free-now.com/",
+  "stores": {
+    "ios": 357852748,
+    "android": "taxi.android.client"
+  },
+  "web": false,
+  "summary": "Hail and pay for licensed taxis in many European cities.",
+  "bestFor": "Booking licensed taxis and black cabs",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

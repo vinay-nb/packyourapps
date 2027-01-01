@@ -1,0 +1,25 @@
+{
+  "name": "Grab",
+  "url": "https://www.grab.com/",
+  "stores": {
+    "ios": 647268330,
+    "android": "com.grabtaxi.passenger"
+  },
+  "web": false,
+  "summary": "The main ride-hailing app across Southeast Asia, with food delivery in the same place.",
+  "bestFor": "Getting around most of Southeast Asia with one app",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "SG",
+    "TH",
+    "VN",
+    "ID",
+    "MY"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "food delivery",
+  "checked": "2027-01-01"
+}

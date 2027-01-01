@@ -1,0 +1,21 @@
+{
+  "name": "Google Maps",
+  "url": "https://maps.google.com/",
+  "stores": {
+    "ios": 585027354,
+    "android": "com.google.android.apps.maps"
+  },
+  "web": true,
+  "summary": "Directions, reviews and saved places. Download the area before you fly to use it offline.",
+  "bestFor": "Nearly everyone. Save your area offline before you go",
+  "categories": [
+    "maps",
+    "transit",
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "yes",
+  "keywords": "gmaps restaurants",
+  "checked": "2027-01-01"
+}

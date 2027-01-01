@@ -1,0 +1,17 @@
+{
+  "name": "GOV.UK travel advice",
+  "url": "https://www.gov.uk/foreign-travel-advice",
+  "stores": {},
+  "web": true,
+  "summary": "Official visa and entry rules, warnings and safety advice by country, written for UK travellers.",
+  "bestFor": "Checking entry rules and local warnings",
+  "categories": [
+    "safety",
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "free",
+  "offline": "no",
+  "keywords": "visa passport entry requirements",
+  "checked": "2027-01-01"
+}

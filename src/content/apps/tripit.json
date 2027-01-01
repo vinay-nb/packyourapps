@@ -1,0 +1,18 @@
+{
+  "name": "TripIt",
+  "url": "https://www.tripit.com/",
+  "stores": {
+    "ios": 311035142,
+    "android": "com.tripit"
+  },
+  "web": true,
+  "summary": "Forward your booking emails and get one tidy itinerary.",
+  "bestFor": "Keeping every booking in one itinerary",
+  "categories": [
+    "planning"
+  ],
+  "countries": "worldwide",
+  "cost": "extra",
+  "offline": "yes",
+  "checked": "2027-01-01"
+}

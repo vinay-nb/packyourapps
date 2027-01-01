@@ -1,0 +1,20 @@
+{
+  "name": "Kakao T",
+  "url": "https://www.kakaomobility.com/",
+  "stores": {
+    "ios": 981110422,
+    "android": "com.kakao.taxi"
+  },
+  "web": false,
+  "summary": "The taxi app most people use in South Korea.",
+  "bestFor": "Calling a taxi almost anywhere in South Korea",
+  "categories": [
+    "cabs"
+  ],
+  "countries": [
+    "KR"
+  ],
+  "cost": "pay",
+  "offline": "no",
+  "checked": "2027-01-01"
+}

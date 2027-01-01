@@ -1,0 +1,20 @@
+{
+  "name": "Rentalcars.com",
+  "url": "https://www.rentalcars.com/",
+  "stores": {
+    "ios": 570156001,
+    "android": "com.rentalcars.handset"
+  },
+  "web": true,
+  "summary": "Compares car hire companies at airports and in cities.",
+  "bestFor": "Road trips and places with few trains",
+  "categories": [
+    "planning",
+    "cabs"
+  ],
+  "countries": "worldwide",
+  "cost": "pay",
+  "offline": "no",
+  "keywords": "car rental car hire rent a car driving",
+  "checked": "2027-01-01"
+}
