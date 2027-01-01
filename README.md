@@ -170,7 +170,7 @@ it encrypted.
 - Messages can be read only from our Cloudflare account. The website can't show them to anyone.
 - The form accepts 5 messages an hour per email address and 60 across the whole site.
 - The form accepts plain text only. Messages with HTML or script tags are refused.
-- Pages load only our own scripts, and other sites can't show ours inside a frame.
+- Pages load only our own scripts and Cloudflare's visitor counter, and other sites can't show ours inside a frame.
 
 ## House rules
 
