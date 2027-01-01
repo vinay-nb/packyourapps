@@ -1,8 +1,7 @@
 ---
 import PageIntro from '../components/PageIntro.astro';
-import { supportEmail } from '../data/contact';
+import { siteName, supportEmail } from '../data/site';
 import { countries } from '../data/countries';
-import { siteName } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
 
@@ -50,8 +49,8 @@ import Base from '../layouts/Base.astro';
         app link you add. We use them to reply to you and deal with your request.
       </li>
       <li>
-        Cloudflare runs our website, Supabase stores these messages for us, and Resend emails them to
-        our support inbox.
+        Cloudflare runs our website and stores these messages for us, and Resend emails them to our
+        support inbox.
       </li>
       <li>We don't sell your details or add you to a mailing list.</li>
       <li>To see or delete what you've sent us, email <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</li>

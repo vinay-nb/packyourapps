@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
-import { supportEmail } from '../../data/contact';
-import { messageSchema, saveMessage } from '../../lib/messages';
-import { sendAlert } from '../../lib/notify';
+import { supportEmail } from '../../data/site';
+import { explainError, messageSchema, saveMessage, sendAlert } from '../../lib/messages';
 
 export const prerender = false;
 
@@ -52,7 +51,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (body && typeof body === 'object' && 'website' in body && body.website) return reply(200);
 
   const parsed = messageSchema.safeParse(body);
-  if (!parsed.success) return reply(400, 'Please check the form and try again.');
+  if (!parsed.success) return reply(400, explainError(parsed.error));
 
   try {
     const isSaved = await saveMessage(parsed.data);

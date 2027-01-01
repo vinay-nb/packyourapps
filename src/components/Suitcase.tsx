@@ -1,5 +1,5 @@
 import { getCategory } from '../data/categories';
-import type { PackedApp } from '../lib/packing';
+import type { PackedApp } from '../lib/search';
 import { mainLink, useDevice } from '../lib/stores';
 import AppIcon from './AppIcon';
 

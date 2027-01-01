@@ -1,11 +1,33 @@
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { filterApps } from '../lib/filter';
+import { filterApps, rankApps } from '../lib/search';
 import { useKit } from '../lib/kit';
-import { rankApps } from '../lib/rank';
 import { emptyFilters, type Filters, type TravelApp } from '../lib/types';
 import AppCard from './AppCard';
 import FilterBar from './FilterBar';
-import Pager from './Pager';
+
+interface PagerProps {
+  page: number;
+  pageCount: number;
+  onChange: (page: number) => void;
+}
+
+function Pager({ page, pageCount, onChange }: PagerProps) {
+  if (pageCount < 2) return null;
+  return (
+    <nav className="pager" aria-label="Pages of apps">
+      <button type="button" disabled={page === 1} onClick={() => onChange(page - 1)}>
+        <ArrowLeft size={20} strokeWidth={2.5} aria-hidden="true" />
+        Previous
+      </button>
+      <span>{`${page} of ${pageCount}`}</span>
+      <button type="button" disabled={page === pageCount} onClick={() => onChange(page + 1)}>
+        Next
+        <ArrowRight size={20} strokeWidth={2.5} aria-hidden="true" />
+      </button>
+    </nav>
+  );
+}
 
 interface Props {
   apps: TravelApp[];

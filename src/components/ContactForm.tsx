@@ -1,5 +1,5 @@
 import { type SubmitEvent, useEffect, useState } from 'react';
-import { limits, supportEmail, type TopicId, topics } from '../data/contact';
+import { limits, supportEmail, type TopicId, topics } from '../data/site';
 import Select, { type Option } from './Select';
 
 type Status = 'idle' | 'sending' | 'sent';
@@ -32,7 +32,7 @@ export default function ContactForm() {
         setStatus('sent');
         return;
       }
-      const { error: reason } = await response.json();
+      const { error: reason } = (await response.json()) as { error: string };
       setError(reason);
     } catch {
       setError(`We couldn't send your message. Try again or email ${supportEmail}.`);

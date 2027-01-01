@@ -1,8 +1,8 @@
 import { categories } from '../data/categories';
 import { countries } from '../data/countries';
-import { filterApps } from '../lib/filter';
+import { filterApps } from '../lib/search';
 import type { Filters, TravelApp } from '../lib/types';
-import CategoryIcon from './CategoryIcon';
+import { CategoryIcon } from './AppIcon';
 import Select, { type Option } from './Select';
 
 interface Props {

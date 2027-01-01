@@ -17,14 +17,16 @@ It lists 72 apps in 12 categories, with a page for each of 16 countries.
 
 ## Get started
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 22.18 or newer.
 
 ```sh
 npm install
+npm run database -- --local
 npm run dev
 ```
 
-Open http://localhost:4321. Everything works without any keys, except sending the contact form.
+Open http://localhost:4321. Everything works without any keys. The second command makes a practice
+database on your computer, so contact messages are saved there. No alert email is sent without a key.
 
 ### Commands
 
@@ -34,8 +36,11 @@ Open http://localhost:4321. Everything works without any keys, except sending th
 | `npm run build` | Checks the code and every app's details, then builds the site |
 | `npm run preview` | Runs the built site the way Cloudflare will. Build first |
 | `npm run icons` | Downloads official icons for apps that don't have one |
+| `npm run database` | Creates or updates the messages table |
 | `npm run messages` | Prints the latest 50 contact messages |
 | `npm run deploy` | Builds the site and **puts it live** |
+
+`database` and `messages` use the real database. Add `-- --local` to use the practice one.
 
 ## Add an app
 
@@ -88,7 +93,7 @@ on a server.
 ```
 App files (JSON) ──► checked and built by Astro ──► ready-made pages ──► visitor
 
-Contact form ──► /api/contact ──► saved in Supabase ──► alert email sent by Resend
+Contact form ──► /api/contact ──► saved in Cloudflare D1 ──► alert email sent by Resend
 ```
 
 A message is saved before the email is sent, so an email problem can't lose it.
@@ -98,7 +103,7 @@ A message is saved before the email is sent, so an email problem can't lose it.
 | [Astro](https://astro.build) | Builds the pages |
 | [React](https://react.dev) | Runs the interactive parts, such as filters and My kit |
 | [Cloudflare Workers](https://workers.cloudflare.com) | Hosts the site |
-| [Supabase](https://supabase.com) | Stores contact messages |
+| [Cloudflare D1](https://developers.cloudflare.com/d1/) | Stores contact messages |
 | [Resend](https://resend.com) | Emails an alert for each message |
 
 ### Where things are
@@ -113,35 +118,39 @@ src/
   styles/           One stylesheet per part of the site
   assets/icons/     App icons
 public/             Files served as they are, including the security headers
-scripts/            The icon and message commands
-supabase/           Creates the messages table and its limits
+scripts/            The icon and database commands
+migrations/         Creates the messages table
 cloudflare.config.ts  Hosting settings
 ```
 
 Good places to start reading:
 
-- `src/lib/rank.ts` decides which apps come first.
-- `src/lib/packing.ts` decides what goes in the suitcase.
-- `src/lib/search.ts` handles search words and typos.
+- `src/lib/search.ts` decides which apps are found, which come first and what goes in the suitcase.
+- `src/lib/messages.ts` checks, saves and emails contact messages.
 
 ## Put it online
 
 ### First time
 
-1. **Supabase:** create a project, open **SQL Editor**, then paste in and run
-   `supabase/migrations/20270101000000_contact_messages.sql`.
-2. **Resend:** create an account and an API key. Until your domain is verified there, Resend only
-   delivers to the address you signed up with.
-3. **Keys:** copy the example file, then fill in the three values.
-
-   ```sh
-   cp .env.example .env
-   ```
-
-4. **Cloudflare:** sign in with the account that owns packyourapps.com.
+1. **Cloudflare:** sign in with the account that owns packyourapps.com.
 
    ```sh
    npx cf auth login
+   ```
+
+2. **Database:** create it, copy the ID it prints into `cloudflare.config.ts`, then add the table.
+
+   ```sh
+   npx cf d1 create --name packyourapps
+   npm run database
+   ```
+
+3. **Resend:** create an account and an API key. Add and verify packyourapps.com there,
+   because alerts are sent from that domain.
+4. **Key:** create a file called `.env` in the project folder with this line, using your own key.
+
+   ```
+   RESEND_API_KEY=your-key-here
    ```
 
 ### Every time
@@ -150,16 +159,17 @@ Good places to start reading:
 npm run deploy
 ```
 
-This publishes to https://packyourapps.com and sends the keys in `.env` to Cloudflare, which stores
-them encrypted.
+This publishes to https://packyourapps.com and sends the key in `.env` to Cloudflare, which stores
+it encrypted.
 
-**Never commit `.env` or share its keys.** The Supabase secret key can read every message.
+**Never commit `.env` or share its key.** Anyone who has it can send email as you.
 
 ## Privacy and security
 
 - Kits and the chosen country stay in the visitor's own browser.
-- Only the server can read or save messages. Supabase's public key is blocked.
+- Messages can be read only from our Cloudflare account. The website can't show them to anyone.
 - The form accepts 5 messages an hour per email address and 60 across the whole site.
+- The form accepts plain text only. Messages with HTML or script tags are refused.
 - Pages load only our own scripts, and other sites can't show ours inside a frame.
 
 ## House rules

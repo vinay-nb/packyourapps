@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { getCountry, nameInSentence } from '../data/countries';
-import { filterApps } from '../lib/filter';
-import { packSuitcase } from '../lib/packing';
+import { filterApps, packSuitcase } from '../lib/search';
 import { useTrip } from '../lib/trip';
 import { emptyFilters, type TravelApp } from '../lib/types';
 import BoardingPass from './BoardingPass';

@@ -1,6 +1,6 @@
-import { getCategory } from '../data/categories';
-import { getCountry } from '../data/countries';
-import type { TravelApp } from './types';
+import { type CategoryId, getCategory } from '../data/categories';
+import { type CountryCode, getCountry } from '../data/countries';
+import { emptyFilters, type Filters, type TravelApp } from './types';
 
 const platformWords = { ios: 'ios iphone ipad', android: 'android', web: 'web browser' } as const;
 const smallWords = new Set(
@@ -98,4 +98,73 @@ export function searchApps(apps: TravelApp[], query: string): TravelApp[] {
     if (found.length > 0) return found;
   }
   return findWith((term) => (word) => startsWith(term)(word) || isTypoOf(term)(word));
+}
+
+export function worksIn(app: TravelApp, country: CountryCode): boolean {
+  return app.countries === 'worldwide' || app.countries.includes(country);
+}
+
+export function filterApps(apps: TravelApp[], filters: Filters): TravelApp[] {
+  const { query, category, country, platform, offlineOnly } = filters;
+  const matching = apps.filter(
+    (app) =>
+      (!category || app.categories.includes(category)) &&
+      (!country || worksIn(app, country)) &&
+      (!platform || app.platforms.includes(platform)) &&
+      (!offlineOnly || app.offline !== 'no'),
+  );
+  return searchApps(matching, query);
+}
+
+/** Bigger numbers win when two signals disagree. Never add points for paying apps. */
+const points = { nameMatch: 100, ownWords: 40, mainCategory: 20, coverage: 10, offline: 2 } as const;
+
+/** How useful an app is for the current search. Higher scores are listed first. */
+function scoreApp(app: TravelApp, filters: Filters): number {
+  const query = filters.query.trim().toLowerCase();
+  const isLocal = app.countries !== 'worldwide';
+  // With a country chosen, local apps lead. Otherwise, apps that work everywhere do.
+  const coverageFits = filters.country ? isLocal : !isLocal;
+
+  let score = 0;
+  if (query && app.name.toLowerCase().startsWith(query)) score += points.nameMatch;
+  if (query && matchesOwnWords(app, toTerms(query))) score += points.ownWords;
+  if (filters.category && app.categories[0] === filters.category) score += points.mainCategory;
+  if (coverageFits) score += points.coverage;
+  // Among local apps, one made for a single country beats one covering many.
+  if (filters.country && isLocal) score -= app.countries.length / 4;
+  if (app.offline === 'yes') score += points.offline;
+  return score;
+}
+
+/** Best score first. Ties are listed alphabetically. */
+export function rankApps(apps: TravelApp[], filters: Filters): TravelApp[] {
+  return [...apps].sort(
+    (a, b) => scoreApp(b, filters) - scoreApp(a, filters) || a.name.localeCompare(b.name, 'en'),
+  );
+}
+
+/** What a traveller needs first. Earlier categories get a place in the suitcase first. */
+const packingOrder: CategoryId[] = [
+  'cabs', 'transit', 'trains', 'maps', 'translation', 'esim', 'money', 'flights', 'stays',
+];
+const suitcaseSize = 6;
+
+export interface PackedApp {
+  app: TravelApp;
+  category: CategoryId;
+}
+
+/** Fills the suitcase with the best app from each category for a country. */
+export function packSuitcase(apps: TravelApp[], country: Filters['country']): PackedApp[] {
+  const packed: PackedApp[] = [];
+  for (const category of packingOrder) {
+    if (packed.length === suitcaseSize) break;
+    const filters = { ...emptyFilters, country, category };
+    const best = rankApps(filterApps(apps, filters), filters).find(
+      (app) => !packed.some((item) => item.app.id === app.id),
+    );
+    if (best) packed.push({ app: best, category });
+  }
+  return packed;
 }

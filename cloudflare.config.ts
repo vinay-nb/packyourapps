@@ -11,12 +11,11 @@ export default defineConfig({
     previewUrls: false,
     observability: { enabled: true },
     env: {
-      // Who alerts come from. Until packyourapps.com is verified in Resend, keep this address:
-      // it can only send to the email you signed up to Resend with.
-      MAIL_FROM: bindings.text('PackYourApps <onboarding@resend.dev>'),
-      // The values are kept in .env, never here. See .env.example.
-      SUPABASE_URL: bindings.secret(),
-      SUPABASE_SECRET_KEY: bindings.secret(),
+      // Stores contact messages. The ID isn't a secret: only our Cloudflare account can use it.
+      DB: bindings.d1({ name: 'packyourapps', id: 'f25a9e31-38c5-42c1-84dd-60f3d52af33f' }),
+      // Who alerts come from. Resend sends them only once packyourapps.com is verified there.
+      MAIL_FROM: bindings.text('PackYourApps <alerts@packyourapps.com>'),
+      // The value is kept in .env, never here. See README.md.
       RESEND_API_KEY: bindings.secret(),
     },
   },

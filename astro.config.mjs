@@ -33,12 +33,10 @@ export default defineConfig({
     },
   },
   env: {
-    /** See .env.example for what each one is. */
+    /** Set in cloudflare.config.ts and .env. */
     schema: {
-      SUPABASE_URL: envField.string({ ...secret, url: true }),
-      SUPABASE_SECRET_KEY: envField.string(secret),
       RESEND_API_KEY: envField.string(secret),
-      MAIL_FROM: envField.string({ ...secret, default: 'PackYourApps <onboarding@resend.dev>' }),
+      MAIL_FROM: envField.string({ ...secret, default: 'PackYourApps <alerts@packyourapps.com>' }),
     },
   },
 });

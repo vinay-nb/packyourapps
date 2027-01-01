@@ -13,7 +13,7 @@ import '../styles/directory.css';
 import '../styles/cards.css';
 import '../styles/kit.css';
 import '../styles/contact.css';
-import CruisingPlane from '../components/CruisingPlane.astro';
+import { PlaneIcon } from '../components/Icons';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { siteName } from '../data/site';
@@ -66,7 +66,14 @@ const shareImage = Astro.site && new URL('/share.png', Astro.site).href;
     )}
   </head>
   <body>
-    <CruisingPlane />
+    {/* Three layers, because moving across, moving down and turning each need their own timing. */}
+    <div class="cruise" aria-hidden="true">
+      <div class="cruise-across">
+        <div class="cruise-down">
+          <div class="cruise-heading"><PlaneIcon /></div>
+        </div>
+      </div>
+    </div>
     <SiteHeader />
     <main><slot /></main>
     <SiteFooter />

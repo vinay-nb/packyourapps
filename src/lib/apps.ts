@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { CategoryId } from '../data/categories';
 import type { CountryCode } from '../data/countries';
-import { filterApps } from './filter';
+import { filterApps } from './search';
 import { emptyFilters, type Platform, type TravelApp } from './types';
 
 /** Kept as separate files, because icons inside the page would slow every page down. */

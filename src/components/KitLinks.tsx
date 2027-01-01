@@ -3,8 +3,14 @@ import { useEffect, useState } from 'react';
 import { useKit } from '../lib/kit';
 import { LogoMark } from './Icons';
 
+/** The count is the key, so the link bounces each time it changes. */
+export function KitLink() {
+  const count = useKit().length;
+  return <a key={count} className="kit-link" href="/kit/">{`My kit: ${count}`}</a>;
+}
+
 /** Keeps the kit in sight while the header, with its own kit link, is scrolled away. */
-export default function KitBar() {
+export function KitBar() {
   const count = useKit().length;
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
 

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "icons": "node scripts/fetch-icons.mjs",
-    "messages": "node --env-file-if-exists=.env scripts/read-messages.mjs",
+    "database": "node scripts/database.mjs setup",
+    "messages": "node scripts/database.mjs messages",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "deploy": "npm run build && cf deploy --prebuilt --secrets-file .env"
@@ -17,7 +18,6 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/instrument-sans": "^6.0.1",
     "@fontsource/krona-one": "^6.0.0",
-    "@supabase/supabase-js": "^2.121.0",
     "astro": "^7.5.8",
     "lucide-react": "^1.98.0",
     "react": "^19.3.1",
@@ -32,7 +32,7 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "overrides": {
     "svgo": {

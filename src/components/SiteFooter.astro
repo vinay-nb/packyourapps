@@ -1,12 +1,14 @@
 ---
 import { categories } from '../data/categories';
-import { contactUrl, supportEmail } from '../data/contact';
+import { contactUrl, supportEmail } from '../data/site';
 import { countries } from '../data/countries';
-import Runway from './Runway.astro';
+import { PlaneIcon } from './Icons';
 ---
 
 <footer>
-  <Runway />
+  <div class="runway" aria-hidden="true">
+    <div class="runway-plane"><PlaneIcon /></div>
+  </div>
   <div class="wrap">
     <p class="closing">Pack your apps before your bags</p>
     <nav aria-label="Apps by category">
