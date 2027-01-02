@@ -97,6 +97,14 @@
     mask-image: linear-gradient(90deg, transparent, #000);
   }
 
+  /* Phone sections fill the width and would hide the plane, so it flies in front. Multiply keeps text readable. */
+  @media (max-width: 40rem) {
+    .cruise {
+      z-index: 4;
+      mix-blend-mode: multiply;
+    }
+  }
+
   /* Landing. It's larger while high up, and touches down as the footer arrives. */
   footer {
     overflow-x: clip;
