@@ -10,3 +10,6 @@ dist/
 
 # Old local messages. They hold personal details.
 *.db
+
+# Large videos. Too big for git.
+marketing/*.mp4

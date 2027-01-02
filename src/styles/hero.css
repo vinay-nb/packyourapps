@@ -184,8 +184,17 @@
     margin-top: 1rem;
   }
 
+  /* There's no room above the suitcase, so a small plane flies level beside the title. */
+  .hero:not(.hero-short) .hero-art {
+    position: static;
+  }
+
   .hero:not(.hero-short) .flight {
-    display: none;
+    top: 4.75rem;
+    right: 0.5rem;
+    left: auto;
+    rotate: 38deg;
+    scale: 0.58;
   }
 
   .hero-short .hero-grid {
@@ -194,5 +203,12 @@
 
   .hero-short .hero-art {
     min-height: 3rem;
+  }
+}
+
+/* Very narrow phones, and wide ones where the title takes one line, have no gap beside it. */
+@media (max-width: 21rem), (min-width: 30.01rem) and (max-width: 40rem) {
+  .hero:not(.hero-short) .flight {
+    display: none;
   }
 }

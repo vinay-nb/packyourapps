@@ -77,5 +77,10 @@ const shareImage = Astro.site && new URL('/share.png', Astro.site).href;
     <SiteHeader />
     <main><slot /></main>
     <SiteFooter />
+    <script>
+      import { startScrollFlight } from '../lib/scroll-flight';
+
+      startScrollFlight();
+    </script>
   </body>
 </html>
